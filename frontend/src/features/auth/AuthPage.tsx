@@ -14,8 +14,11 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
   const [pending, setPending] = useState(false)
   const isRegistration = mode === 'register'
   const registeredEmail: string | undefined = location.state?.registeredEmail
+  const bookingState = location.state?.returnTo === '/booking'
+    ? { returnTo: '/booking', bookingDraft: location.state.bookingDraft } : undefined
 
-  if (profile) return <Navigate replace to={rolePaths[profile.role]} />
+  if (profile) return <Navigate replace to={profile.role === 'client' && bookingState ? '/booking' : rolePaths[profile.role]}
+    state={bookingState} />
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -34,10 +37,11 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
           full_name: String(fields.get('full_name')).trim(),
           phone: String(fields.get('phone')).trim() || null,
         })
-        navigate('/login', { replace: true, state: { registeredEmail: newProfile.email } })
+        navigate('/login', { replace: true, state: { ...bookingState, registeredEmail: newProfile.email } })
       } else {
         const current = await login(credentials)
-        navigate(rolePaths[current.role], { replace: true })
+        navigate(current.role === 'client' && bookingState ? '/booking' : rolePaths[current.role],
+          { replace: true, state: bookingState })
       }
     } catch (reason) {
       setError(errorMessage(reason))
@@ -91,7 +95,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
         </form>
         <p className="form-footer">
           {isRegistration ? 'Вже маєте обліковий запис?' : 'Ще не маєте облікового запису?'}{' '}
-          <Link className="text-link" to={isRegistration ? '/login' : '/register'}>
+          <Link className="text-link" to={isRegistration ? '/login' : '/register'} state={bookingState}>
             {isRegistration ? 'Увійти' : 'Зареєструватися'}
           </Link>
         </p>

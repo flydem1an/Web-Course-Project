@@ -3,10 +3,12 @@ import { Link, Route, Routes, useLocation } from 'react-router'
 
 import { brand } from '../config/brand'
 import { AccountPage } from '../features/account/AccountPage'
+import { ClientAppointments } from '../features/account/ClientAppointments'
 import { AdminWorkspace } from '../features/admin/AdminWorkspace'
 import { AuthPage } from '../features/auth/AuthPage'
 import { rolePaths } from '../features/auth/auth-api'
 import { useAuth } from '../features/auth/session'
+import { BookingPage } from '../features/booking/BookingPage'
 import { HomePage } from '../features/catalog/HomePage'
 
 const pageTitles: Record<string, string> = {
@@ -14,6 +16,7 @@ const pageTitles: Record<string, string> = {
   '/login': 'Вхід',
   '/register': 'Реєстрація',
   '/account': 'Особистий кабінет',
+  '/booking': 'Бронювання',
   '/barber': 'Кабінет барбера',
   '/admin': 'Кабінет адміністратора',
 }
@@ -45,6 +48,7 @@ export function App() {
                 <button className="nav-link" type="button" onClick={logout}>Вийти</button>
               </>
             ) : <Link className="nav-link" to="/login">Увійти</Link>}
+            {pathname === '/' && <Link className="primary-button hidden sm:inline-flex" to="/booking">Записатися</Link>}
           </nav>
         </div>
       </header>
@@ -53,7 +57,8 @@ export function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/login" element={<AuthPage key="login" mode="login" />} />
           <Route path="/register" element={<AuthPage key="register" mode="register" />} />
-          <Route path="/account" element={<AccountPage role="client" />} />
+          <Route path="/booking" element={<BookingPage />} />
+          <Route path="/account" element={<AccountPage role="client"><ClientAppointments /></AccountPage>} />
           <Route path="/barber" element={<AccountPage role="barber" />} />
           <Route path="/admin" element={<AccountPage role="admin"><AdminWorkspace /></AccountPage>} />
           <Route path="*" element={<div className="content-width home-intro">

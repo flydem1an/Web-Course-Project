@@ -1,0 +1,77 @@
+import { useState } from 'react'
+import type { ReactNode } from 'react'
+import { api } from '../../shared/api/client'
+import { formatPrice, formatVisit, kyivDate } from '../../shared/format'
+import { Feedback } from '../../shared/ui/Feedback'
+import { useAction } from '../../shared/ui/useAction'
+import { availabilityPath, SlotPicker } from './SlotPicker'
+import { statusLabels } from './types'
+import type { Appointment, Slot } from './types'
+
+export function AppointmentRecord({ item, children }: { item: Appointment; children?: ReactNode }) {
+  return <article className="panel visit-card">
+    <div className="flex flex-wrap items-start justify-between gap-3">
+      <h3 className="font-bold">{item.service_name}</h3>
+      <span className="visit-status" data-status={item.status}>{statusLabels[item.status]}</span>
+    </div>
+    <p>{formatVisit(item.starts_at)} · {item.duration_minutes} хв · {formatPrice(item.price_minor)}</p>
+    <p className="muted text-sm">{item.client_name ? `Клієнт: ${item.client_name} · ` : ''}Майстер: {item.barber_name}</p>
+    {item.status === 'booked' && item.ends_at && Date.parse(item.ends_at) <= Date.now() &&
+      <p className="muted text-sm">Запис очікує закриття.</p>}
+    {children}
+  </article>
+}
+
+export function AppointmentActions({ item, token, changed }: { item: Appointment; token: string; changed: () => void }) {
+  const [mode, setMode] = useState<'cancel' | 'move'>()
+  const action = useAction()
+  if (!item.can_cancel && !item.can_reschedule) return null
+
+  function cancel() {
+    void action.run(async () => {
+      await api(`/appointments/${item.id}/cancel`, { token, method: 'POST' })
+      setMode(undefined)
+      changed()
+    }, 'Запис скасовано.')
+  }
+
+  return <div className="grid gap-3">
+    <Feedback {...action} />
+    <div className="flex flex-wrap gap-2">
+      {item.can_reschedule && <button type="button" className="secondary-button" aria-pressed={mode === 'move'}
+        disabled={action.pending} onClick={() => setMode(mode === 'move' ? undefined : 'move')}>Перенести</button>}
+      {item.can_cancel && <button type="button" className="secondary-button" aria-pressed={mode === 'cancel'}
+        disabled={action.pending} onClick={() => setMode(mode === 'cancel' ? undefined : 'cancel')}>Скасувати</button>}
+    </div>
+    {mode === 'cancel' && <div className="notice grid gap-2"><p>Скасувати цей запис?</p>
+      <button type="button" className="secondary-button justify-self-start" disabled={action.pending} onClick={cancel}>Так, скасувати</button>
+    </div>}
+    {mode === 'move' && <RescheduleForm item={item} token={token} saved={() => { setMode(undefined); changed() }} />}
+  </div>
+}
+
+function RescheduleForm({ item, token, saved }: { item: Appointment; token: string; saved: () => void }) {
+  const [day, setDay] = useState(() => kyivDate(new Date(item.starts_at)))
+  const [slot, setSlot] = useState<Slot>()
+  const [reload, setReload] = useState(0)
+  const action = useAction()
+
+  return <div className="grid gap-3 border-t border-line pt-3">
+    <Feedback {...action} />
+    <SlotPicker key={reload} day={day} setDay={(next) => { setDay(next); setSlot(undefined) }}
+      path={availabilityPath(item.barber_id, item.service_id, day, { appointment_id: item.id })}
+      token={token} selected={slot?.starts_at} onSelect={setSlot} />
+    <button type="button" className="primary-button justify-self-start" disabled={!slot || action.pending} onClick={() => {
+      void action.run(async () => {
+        try {
+          await api(`/appointments/${item.id}/reschedule`, { token, method: 'POST', body: { starts_at: slot?.starts_at } })
+          saved()
+        } catch (reason) {
+          setSlot(undefined)
+          setReload((value) => value + 1)
+          throw reason
+        }
+      })
+    }}>Підтвердити перенесення</button>
+  </div>
+}

@@ -19,6 +19,9 @@ class Settings(BaseSettings):
     postgres_user: str = "kontur"
     postgres_password: SecretStr = Field(min_length=1)
     jwt_secret: SecretStr = Field(min_length=32)
+    booking_step_minutes: int = Field(default=15, ge=1, le=60)
+    booking_horizon_days: int = Field(default=30, ge=1, le=366)
+    booking_change_hours: int = Field(default=2, ge=0, le=168)
 
     @property
     def database_url(self) -> URL:

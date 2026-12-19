@@ -19,7 +19,7 @@ export function HomePage() {
       <div className="landing-copy">
         <h1>Стрижка<br />з характером</h1>
         <p>Чоловічі стрижки та догляд за бородою у барбершопі {brand.displayName}.</p>
-        <a className="primary-button" href="#services">Переглянути послуги <span aria-hidden="true">↓</span></a>
+        <Link className="primary-button" to="/booking">Записатися онлайн <span aria-hidden="true">↗</span></Link>
       </div>
       <img className="hero-photo" src="/images/hero.png" fetchPriority="high"
         alt="Майстер підстригає клієнта в барбершопі" />
@@ -33,7 +33,8 @@ export function HomePage() {
           {services.data?.length === 0 && <p className="muted">Каталог оновлюється.</p>}
           <ul className="service-list">
             {services.data?.map((item) => <li key={item.id}>
-              <span><strong>{item.name}</strong><span className="service-description">{item.description}</span></span>
+              <span><Link className="font-bold hover:text-accent" to="/booking" state={{ presetServiceId: item.id }}>{item.name}</Link>
+                <span className="service-description">{item.description}</span></span>
               <span className="muted text-sm">{item.duration_minutes} хв</span>
               <strong className="text-right">{formatPrice(item.price_minor)}</strong>
             </li>)}
@@ -61,7 +62,7 @@ export function HomePage() {
     <section id="contacts" className="landing-section content-width contact-section">
       <h2>Контакти</h2>
       <div><p>Робочі години залежать від графіка майстра.</p>
-        <a className="text-link" href="#barbers">Переглянути майстрів</a></div>
+        <Link className="text-link" to="/booking">Перевірити доступний час</Link></div>
     </section>
 
     <footer className="site-footer"><div className="content-width flex flex-wrap items-center justify-between gap-5">
