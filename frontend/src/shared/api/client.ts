@@ -9,9 +9,10 @@ export class ApiError extends Error {
 }
 
 export async function api<T>(path: string, options: {
-  method?: 'GET' | 'POST' | 'PATCH'
+  method?: 'GET' | 'POST' | 'PATCH' | 'PUT'
   token?: string
   body?: object
+  signal?: AbortSignal
 } = {}): Promise<T> {
   const headers = new Headers({ Accept: 'application/json' })
   if (options.token) headers.set('Authorization', `Bearer ${options.token}`)
@@ -23,6 +24,7 @@ export async function api<T>(path: string, options: {
     credentials: 'omit',
     cache: 'no-store',
     headers,
+    signal: options.signal,
   })
 
   if (!response.ok) {

@@ -3,9 +3,11 @@ import { Link, Route, Routes, useLocation } from 'react-router'
 
 import { brand } from '../config/brand'
 import { AccountPage } from '../features/account/AccountPage'
+import { AdminWorkspace } from '../features/admin/AdminWorkspace'
 import { AuthPage } from '../features/auth/AuthPage'
 import { rolePaths } from '../features/auth/auth-api'
 import { useAuth } from '../features/auth/session'
+import { HomePage } from '../features/catalog/HomePage'
 
 const pageTitles: Record<string, string> = {
   '/': 'Барбершоп',
@@ -28,10 +30,14 @@ export function App() {
   return (
     <>
       <header className="site-header">
-        <div className="content-width flex min-h-18 items-center justify-between gap-4">
+        <div className="content-width site-nav">
           <Link className="wordmark" to="/" aria-label={`${brand.displayName} — головна`}>
             {brand.displayName}<span aria-hidden="true" />
           </Link>
+          {pathname === '/' && <nav className="section-nav" aria-label="Розділи головної сторінки">
+            <a href="#services">Послуги</a><a href="#barbers">Майстри</a>
+            <a href="#gallery">Галерея</a><a href="#contacts">Контакти</a>
+          </nav>}
           <nav className="flex items-center gap-4 sm:gap-7" aria-label="Головна навігація">
             {profile ? (
               <>
@@ -49,7 +55,7 @@ export function App() {
           <Route path="/register" element={<AuthPage key="register" mode="register" />} />
           <Route path="/account" element={<AccountPage role="client" />} />
           <Route path="/barber" element={<AccountPage role="barber" />} />
-          <Route path="/admin" element={<AccountPage role="admin" />} />
+          <Route path="/admin" element={<AccountPage role="admin"><AdminWorkspace /></AccountPage>} />
           <Route path="*" element={<div className="content-width home-intro">
             <h1>Сторінку не знайдено</h1>
             <Link className="text-link" to="/">На головну</Link>
@@ -57,17 +63,5 @@ export function App() {
         </Routes>
       </main>
     </>
-  )
-}
-
-function HomePage() {
-  const { profile } = useAuth()
-  return (
-    <div className="content-width home-intro">
-      <h1>Барбершоп {brand.displayName}</h1>
-      <Link className="primary-button" to={profile ? rolePaths[profile.role] : '/login'}>
-        {profile ? 'Відкрити кабінет' : 'Увійти до кабінету'}
-      </Link>
-    </div>
   )
 }

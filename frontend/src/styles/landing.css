@@ -1,0 +1,26 @@
+@layer components {
+  .section-nav { @apply hidden items-center gap-6 text-sm font-medium text-muted md:flex; }
+  .section-nav a:hover { @apply text-accent; }
+  .landing-hero { @apply grid items-center gap-6 pt-11 pb-12 md:grid-cols-[0.86fr_1.14fr] md:gap-12 md:pt-15 md:pb-16; }
+  .landing-copy { @apply grid justify-items-start gap-5; }
+  .landing-copy h1 { @apply text-[clamp(2.5rem,6vw,5.8rem)] leading-[0.92] font-black tracking-[-0.065em] uppercase; }
+  .landing-copy p { @apply max-w-88 text-sm leading-relaxed text-muted sm:text-base; }
+  .landing-copy a { @apply gap-4; }
+  .hero-photo { @apply aspect-[4/3] w-full object-cover md:aspect-[5/4]; }
+  .landing-section { @apply scroll-mt-6 py-10 md:py-15; }
+  .landing-section h2 { @apply mb-6 text-3xl leading-tight font-black tracking-tight md:text-4xl; }
+  .landing-panel { @apply bg-panel; }
+  .service-layout, .contact-section { @apply grid gap-1 md:grid-cols-[0.66fr_1.34fr] md:gap-10; }
+  .service-list li { @apply grid grid-cols-[minmax(0,1fr)_auto_auto] items-baseline gap-3 border-b border-line py-3.5 text-sm sm:gap-7 sm:text-base; }
+  .service-list li:first-child { @apply border-t; }
+  .service-description { @apply mt-0.5 block text-xs text-muted; }
+  .photo-grid { @apply grid gap-4 sm:grid-cols-3; }
+  .barber-card { @apply min-w-0 bg-panel; }
+  .barber-card > div:last-child { @apply p-4; }
+  .barber-card h3 { @apply text-lg font-bold; }
+  .barber-card p { @apply mt-1 text-sm leading-relaxed text-muted; }
+  .sheet-photo { @apply aspect-square w-full bg-cover; background-image: url('/images/portfolio.png'); background-size: 300% 200%; }
+  .barber-initial { @apply grid aspect-square place-items-center bg-line text-5xl font-black text-muted; }
+  .site-footer { @apply border-t border-line py-7; }
+  .contact-section p { @apply mb-2 text-muted; }
+}

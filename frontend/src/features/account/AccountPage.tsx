@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { FormEvent } from 'react'
+import type { FormEvent, ReactNode } from 'react'
 import { Navigate } from 'react-router'
 
 import { errorMessage } from '../../shared/api/client'
@@ -13,13 +13,13 @@ const headings = {
   admin: 'Кабінет адміністратора',
 } as const
 
-export function AccountPage({ role }: { role: Role }) {
+export function AccountPage({ role, children }: { role: Role; children?: ReactNode }) {
   const { profile } = useAuth()
   if (!profile) return <Navigate replace to="/login" />
   if (profile.role !== role) return <Navigate replace to={rolePaths[profile.role]} />
 
   return (
-    <div className="content-width auth-layout">
+    <><div className={`content-width auth-layout${children ? ' has-workspace' : ''}`}>
       <div className="auth-intro">
         <h1>{headings[role]}</h1>
         <p>{profile.full_name}</p>
@@ -32,7 +32,7 @@ export function AccountPage({ role }: { role: Role }) {
         </dl>
         {role === 'client' && <ProfileForm key={profile.id} profile={profile} />}
       </section>
-    </div>
+    </div>{children}</>
   )
 }
 

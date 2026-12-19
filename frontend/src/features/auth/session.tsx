@@ -9,6 +9,7 @@ type Session = Awaited<ReturnType<typeof createSession>>
 
 interface AuthContextValue {
   profile: Profile | null
+  token?: string
   login: (credentials: Credentials) => Promise<Profile>
   logout: () => void
   saveProfile: (profile: Pick<Profile, 'full_name' | 'phone'>) => Promise<Profile>
@@ -53,6 +54,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   return <AuthContext.Provider value={{
     profile: session?.profile ?? null,
+    token: session?.token,
     login,
     logout: () => setSession(null),
     saveProfile,

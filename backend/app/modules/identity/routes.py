@@ -27,17 +27,26 @@ SessionDependency = Annotated[Session, Depends(get_session)]
 login_rate_limit = LoginRateLimit()
 
 
-def get_current_user(
+def optional_user(
     credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)],
     session: SessionDependency,
-) -> User:
+) -> User | None:
     if credentials is None:
-        raise authentication_required()
+        return None
     user = session.get(User, token_user_id(credentials.credentials))
     if user is None:
         raise authentication_required()
     if not user.is_active:
         raise ApiError(403, "ACCOUNT_INACTIVE", "Цей обліковий запис деактивовано.")
+    return user
+
+
+OptionalUser = Annotated[User | None, Depends(optional_user)]
+
+
+def get_current_user(user: OptionalUser) -> User:
+    if user is None:
+        raise authentication_required()
     return user
 
 
@@ -48,6 +57,23 @@ def require_client(user: CurrentUser) -> User:
     if user.role != Role.CLIENT:
         raise ApiError(403, "FORBIDDEN", "Ця операція доступна лише клієнту.")
     return user
+
+
+def require_admin(user: CurrentUser) -> User:
+    if user.role != Role.ADMIN:
+        raise ApiError(403, "FORBIDDEN", "Ця операція доступна лише адміністратору.")
+    return user
+
+
+def require_barber(user: CurrentUser) -> User:
+    if user.role != Role.BARBER:
+        raise ApiError(403, "FORBIDDEN", "Ця операція доступна лише майстру.")
+    return user
+
+
+AdminUser = Annotated[User, Depends(require_admin)]
+BarberUser = Annotated[User, Depends(require_barber)]
+ClientUser = Annotated[User, Depends(require_client)]
 
 
 @router.post("/auth/register", status_code=201)

@@ -6,6 +6,7 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from app.core.database import session_factory
+from app.modules.catalog.demo import DEMO_BARBERS, seed_demo_catalog
 from app.modules.catalog.models import BarberProfile
 from app.modules.identity.models import Role, User
 from app.modules.identity.schemas import Registration
@@ -14,8 +15,8 @@ from app.modules.identity.service import find_by_email
 
 DEMO_USERS = (
     ("demo.client@example.com", "Олексій Приклад", Role.CLIENT),
-    ("demo.barber@example.com", "Марко Приклад", Role.BARBER),
     ("demo.admin@example.com", "Ірина Приклад", Role.ADMIN),
+    *((email, name, Role.BARBER) for email, name, _ in DEMO_BARBERS),
 )
 
 
@@ -74,6 +75,7 @@ def main() -> None:
                     if existing is None or existing.role != role:
                         raise SystemExit(f"Адреса {email} вже зайнята іншим профілем.")
                 results.append((email, created))
+            seed_demo_catalog(session)
 
     for email, created in results:
         print(f"{email} — {'створено' if created else 'вже існує, пароль збережено'}")
