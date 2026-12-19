@@ -48,7 +48,7 @@ export function HomePage() {
       <h2>Майстри</h2>
       <Feedback error={barbers.error} loading={barbers.loading} />
       {barbers.data?.length === 0 && <p className="muted">Готуємо профілі майстрів.</p>}
-      <div className="photo-grid">
+      <div className="photo-grid catalog-photos">
         {barbers.data?.map((barber) => <article className="barber-card" key={barber.id}>
           <BarberPhoto barber={barber} />
           <div><h3>{barber.full_name}</h3><p>{barber.bio}</p></div>
@@ -64,7 +64,10 @@ export function HomePage() {
 
     <section id="contacts" className="landing-section content-width contact-section">
       <h2>Контакти</h2>
-      <div><p>Робочі години залежать від графіка майстра.</p>
+      <div>
+        {brand.address && <p>{brand.address}</p>}
+        {brand.phone && <p><a className="text-link" href={`tel:${brand.phone.replace(/[^+\d]/g, '')}`}>{brand.phone}</a></p>}
+        <p>Робочі години залежать від графіка майстра.</p>
         <Link className="text-link" to="/booking">Перевірити доступний час</Link></div>
     </section>
 

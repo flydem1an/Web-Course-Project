@@ -8,7 +8,7 @@
 
 Стек — React, TypeScript, Vite і Tailwind CSS для клієнта, Python і FastAPI для серверного модульного моноліту, PostgreSQL, SQLAlchemy й Alembic для даних, JWT для автентифікації. Контроль версій — Git і GitHub.
 
-«КОНТУР» — тимчасова назва. Видиму назву й заголовки вкладок можна змінити через `displayName` у [frontend/src/config/brand.ts](frontend/src/config/brand.ts).
+«КОНТУР» — тимчасова назва. Видиму назву й заголовки вкладок можна змінити через `displayName` у [frontend/src/config/brand.ts](frontend/src/config/brand.ts). Тут також можна вказати адресу та телефон закладу через `address` і `phone`.
 
 ## Запуск у Windows PowerShell
 
@@ -17,7 +17,7 @@
 ### Перше налаштування
 
 ```powershell
-py -3.12 -m venv .venv
+python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
 @'
 from pathlib import Path

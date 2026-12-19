@@ -20,7 +20,7 @@ export function BarberPhoto({ barber }: { barber: Barber }) {
 }
 
 export function Gallery() {
-  return <div className="photo-grid">
+  return <div className="photo-grid catalog-photos">
     {gallery.map((label, index) => <SheetPhoto key={label} label={label} tile={index + 3} />)}
   </div>
 }
