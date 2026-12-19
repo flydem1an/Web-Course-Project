@@ -80,4 +80,20 @@
   .visit-card { @apply grid gap-2; }
   .visit-status { @apply border border-line px-2 py-1 text-xs font-semibold text-muted; }
   .visit-status[data-status='booked'], .visit-status[data-status='completed'] { @apply border-accent/40 text-accent; }
+  .report-metrics { @apply grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6; }
+  .report-metrics .panel { @apply p-4; }
+  .report-scroll { @apply max-w-full overflow-x-auto; }
+  .report-table { @apply w-full border-collapse text-left text-sm; }
+  .report-table th, .report-table td { @apply border-b border-line px-2.5 py-2; }
+}
+
+@media print {
+  body:has(.report-print) { color-scheme: light; color: #111; background: white; }
+  body:has(.report-print) .site-header, body:has(.report-print) .has-workspace,
+  body:has(.report-print) .workspace-nav, .report-controls { display: none; }
+  .report-print .panel { background: white; color: #111; border-color: #bbb; padding: 0.75rem; }
+  .report-print .muted { color: #333; }
+  .report-print .report-scroll { overflow: visible; }
+  .report-print .report-table th, .report-print .report-table td { border-color: #ccc; }
+  .report-print tr { break-inside: avoid; }
 }

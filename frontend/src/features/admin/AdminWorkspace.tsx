@@ -5,9 +5,10 @@ import { useState } from 'react'
 import { ClientsAdmin } from './ClientsAdmin'
 import { StaffCalendar } from '../staff/StaffCalendar'
 import { ReviewsWorkspace } from '../reviews/Reviews'
+import { Reporting } from './Reporting'
 
 const tabs = { services: 'Послуги', barbers: 'Майстри', schedule: 'Графіки', appointments: 'Записи',
-  clients: 'Клієнти', reviews: 'Відгуки' } as const
+  clients: 'Клієнти', reviews: 'Відгуки', dashboard: 'Статистика' } as const
 type Tab = keyof typeof tabs
 
 export function AdminWorkspace() {
@@ -26,5 +27,6 @@ export function AdminWorkspace() {
     {tab === 'appointments' && <StaffCalendar token={token} admin />}
     {tab === 'clients' && <ClientsAdmin token={token} />}
     {tab === 'reviews' && <ReviewsWorkspace token={token} admin />}
+    {tab === 'dashboard' && <Reporting token={token} />}
   </section>
 }

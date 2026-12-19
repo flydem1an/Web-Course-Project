@@ -11,6 +11,7 @@ from app.modules.catalog.routes import router as catalog_router
 from app.modules.identity.routes import router as identity_router
 from app.modules.identity.admin_routes import router as clients_router
 from app.modules.reviews.routes import router as reviews_router
+from app.modules.reporting.routes import router as reporting_router
 from app.modules.schedule.routes import router as schedule_router
 
 
@@ -35,3 +36,4 @@ app.include_router(booking_router, prefix="/api/v1")
 app.include_router(staff_booking_router, prefix="/api/v1")
 app.include_router(clients_router, prefix="/api/v1")
 app.include_router(reviews_router, prefix="/api/v1")
+app.include_router(reporting_router, prefix="/api/v1")
