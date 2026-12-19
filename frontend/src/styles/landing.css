@@ -1,5 +1,5 @@
 @layer components {
-  .section-nav { @apply hidden items-center gap-6 text-sm font-medium text-muted md:flex; }
+  .section-nav { @apply hidden items-center gap-6 text-sm font-medium text-muted lg:flex; }
   .section-nav a:hover { @apply text-accent; }
   .landing-hero { @apply grid items-center gap-6 pt-11 pb-12 md:grid-cols-[0.86fr_1.14fr] md:gap-12 md:pt-15 md:pb-16; }
   .landing-copy { @apply grid justify-items-start gap-5; }

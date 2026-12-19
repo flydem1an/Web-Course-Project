@@ -50,6 +50,28 @@ export function AppointmentActions({ item, token, changed }: { item: Appointment
   </div>
 }
 
+export function FinishActions({ item, token, admin, changed }: {
+  item: Appointment; token: string; admin?: boolean; changed: () => void
+}) {
+  const action = useAction()
+  if (!item.can_complete) return null
+
+  function finish(status: 'complete' | 'no-show') {
+    void action.run(async () => {
+      await api(`/appointments/${item.id}/${status}`, { token, method: 'POST' })
+      changed()
+    }, status === 'complete' ? 'Запис позначено виконаним.' : 'Зафіксовано неявку.')
+  }
+
+  return <div>
+    <Feedback {...action} />
+    <div className="flex flex-wrap gap-2">
+      <button type="button" className="secondary-button" disabled={action.pending} onClick={() => finish('complete')}>Позначити виконаним</button>
+      {admin && <button type="button" className="secondary-button" disabled={action.pending} onClick={() => finish('no-show')}>Позначити неявку</button>}
+    </div>
+  </div>
+}
+
 function RescheduleForm({ item, token, saved }: { item: Appointment; token: string; saved: () => void }) {
   const [day, setDay] = useState(() => kyivDate(new Date(item.starts_at)))
   const [slot, setSlot] = useState<Slot>()

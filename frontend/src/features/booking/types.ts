@@ -25,6 +25,8 @@ export interface Appointment extends Slot {
   can_cancel: boolean
   can_reschedule: boolean
   can_complete: boolean
+  can_review: boolean
+  review_status?: 'pending' | 'published' | 'hidden'
   client_name?: string
   client_id?: number
 }

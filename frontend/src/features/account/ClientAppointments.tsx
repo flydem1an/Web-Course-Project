@@ -6,6 +6,7 @@ import { Feedback, Pagination } from '../../shared/ui/Feedback'
 import { useAuth } from '../auth/session'
 import { AppointmentActions, AppointmentRecord } from '../booking/AppointmentRecord'
 import type { Appointment } from '../booking/types'
+import { ReviewForm } from '../reviews/Reviews'
 
 export function ClientAppointments() {
   const { token } = useAuth()
@@ -29,6 +30,7 @@ export function ClientAppointments() {
     {records.data?.items.length === 0 && <p className="muted">{view === 'upcoming' ? 'Майбутніх записів немає.' : 'Історія записів порожня.'}</p>}
     {records.data?.items.map((item) => <AppointmentRecord key={item.id} item={item}>
       <AppointmentActions item={item} token={token} changed={() => { setPage(1); records.refresh() }} />
+      <ReviewForm item={item} token={token} changed={records.refresh} />
     </AppointmentRecord>)}
     <Pagination data={records.data} change={setPage} />
   </section>

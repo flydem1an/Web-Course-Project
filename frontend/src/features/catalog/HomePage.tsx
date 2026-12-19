@@ -5,9 +5,10 @@ import { formatPrice } from '../../shared/format'
 import { Feedback } from '../../shared/ui/Feedback'
 import { BarberPhoto, Gallery } from './Photography'
 import type { Barber, Service } from './types'
+import { PublicReviews } from '../reviews/Reviews'
 
 const sections = [
-  ['services', 'Послуги'], ['barbers', 'Майстри'], ['gallery', 'Галерея'], ['contacts', 'Контакти'],
+  ['services', 'Послуги'], ['barbers', 'Майстри'], ['gallery', 'Галерея'], ['reviews', 'Відгуки'], ['contacts', 'Контакти'],
 ]
 
 export function HomePage() {
@@ -58,6 +59,8 @@ export function HomePage() {
     <section id="gallery" className="landing-section landing-panel">
       <div className="content-width"><h2>Галерея</h2><Gallery /></div>
     </section>
+
+    <PublicReviews />
 
     <section id="contacts" className="landing-section content-width contact-section">
       <h2>Контакти</h2>

@@ -10,6 +10,7 @@ import { rolePaths } from '../features/auth/auth-api'
 import { useAuth } from '../features/auth/session'
 import { BookingPage } from '../features/booking/BookingPage'
 import { HomePage } from '../features/catalog/HomePage'
+import { BarberWorkspace } from '../features/staff/BarberWorkspace'
 
 const pageTitles: Record<string, string> = {
   '/': 'Барбершоп',
@@ -39,7 +40,7 @@ export function App() {
           </Link>
           {pathname === '/' && <nav className="section-nav" aria-label="Розділи головної сторінки">
             <a href="#services">Послуги</a><a href="#barbers">Майстри</a>
-            <a href="#gallery">Галерея</a><a href="#contacts">Контакти</a>
+            <a href="#gallery">Галерея</a><a href="#reviews">Відгуки</a><a href="#contacts">Контакти</a>
           </nav>}
           <nav className="flex items-center gap-4 sm:gap-7" aria-label="Головна навігація">
             {profile ? (
@@ -59,7 +60,7 @@ export function App() {
           <Route path="/register" element={<AuthPage key="register" mode="register" />} />
           <Route path="/booking" element={<BookingPage />} />
           <Route path="/account" element={<AccountPage role="client"><ClientAppointments /></AccountPage>} />
-          <Route path="/barber" element={<AccountPage role="barber" />} />
+          <Route path="/barber" element={<AccountPage role="barber"><BarberWorkspace /></AccountPage>} />
           <Route path="/admin" element={<AccountPage role="admin"><AdminWorkspace /></AccountPage>} />
           <Route path="*" element={<div className="content-width home-intro">
             <h1>Сторінку не знайдено</h1>

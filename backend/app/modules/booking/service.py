@@ -12,6 +12,7 @@ from app.modules.booking.schemas import AppointmentItem, Availability, NewAppoin
 from app.modules.catalog.models import BarberProfile, BarberService, Service
 from app.modules.catalog.service import get_barber
 from app.modules.identity.models import Role, User
+from app.modules.reviews.models import Review
 from app.modules.schedule.models import WorkInterval
 
 
@@ -47,12 +48,16 @@ def get_appointment(session: Session, appointment_id: int, actor: User, *, lock:
 def appointment_query():
     barber_user = aliased(User)
     client = aliased(User)
-    return select(Appointment, barber_user.full_name, client.full_name).join(
+    return select(Appointment, barber_user.full_name, client.full_name, Review.status).join(
         BarberProfile, Appointment.barber_id == BarberProfile.id,
-    ).join(barber_user, BarberProfile.user_id == barber_user.id).join(client, Appointment.client_id == client.id)
+    ).join(barber_user, BarberProfile.user_id == barber_user.id).join(
+        client, Appointment.client_id == client.id,
+    ).outerjoin(Review, Review.appointment_id == Appointment.id)
 
 
-def appointment_item(item: Appointment, barber_name: str, client_name: str, actor: User, now: datetime) -> AppointmentItem:
+def appointment_item(
+    item: Appointment, barber_name: str, client_name: str, review_status: str | None, actor: User, now: datetime,
+) -> AppointmentItem:
     editable = change_allowed(item, actor, now)
     return AppointmentItem(
         id=item.id, service_id=item.service_id, service_name=item.service_name_snapshot,
@@ -60,6 +65,8 @@ def appointment_item(item: Appointment, barber_name: str, client_name: str, acto
         status=item.status, duration_minutes=item.duration_minutes_snapshot, price_minor=item.price_minor_snapshot,
         can_cancel=editable, can_reschedule=editable,
         can_complete=actor.role != Role.CLIENT and item.status == AppointmentStatus.BOOKED and item.ends_at <= now,
+        can_review=actor.role == Role.CLIENT and item.status == AppointmentStatus.COMPLETED and review_status is None,
+        review_status=review_status if actor.role == Role.CLIENT else None,
         client_name=client_name if actor.role != Role.CLIENT else None,
         client_id=item.client_id if actor.role == Role.ADMIN else None,
     )
@@ -212,5 +219,15 @@ def cancel(session: Session, actor: User, appointment_id: int) -> Appointment:
     get_barber(session, item.barber_id, lock=True)
     require_change_allowed(item, actor, now_utc())
     item.status = AppointmentStatus.CANCELLED
+    commit_booking(session)
+    return item
+
+
+def finish(session: Session, actor: User, appointment_id: int, status: AppointmentStatus) -> Appointment:
+    item = get_appointment(session, appointment_id, actor, lock=True)
+    get_barber(session, item.barber_id, lock=True)
+    if item.status != AppointmentStatus.BOOKED or item.ends_at > now_utc():
+        raise ApiError(409, "INVALID_STATUS_TRANSITION", "Закрити можна лише запланований запис після його завершення.")
+    item.status = status
     commit_booking(session)
     return item

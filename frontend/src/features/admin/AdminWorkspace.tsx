@@ -2,8 +2,12 @@ import { useAuth } from '../auth/session'
 import { BarbersAdmin, ServicesAdmin } from './CatalogAdmin'
 import { ScheduleAdmin } from './ScheduleAdmin'
 import { useState } from 'react'
+import { ClientsAdmin } from './ClientsAdmin'
+import { StaffCalendar } from '../staff/StaffCalendar'
+import { ReviewsWorkspace } from '../reviews/Reviews'
 
-const tabs = { services: 'Послуги', barbers: 'Майстри', schedule: 'Графіки' } as const
+const tabs = { services: 'Послуги', barbers: 'Майстри', schedule: 'Графіки', appointments: 'Записи',
+  clients: 'Клієнти', reviews: 'Відгуки' } as const
 type Tab = keyof typeof tabs
 
 export function AdminWorkspace() {
@@ -19,5 +23,8 @@ export function AdminWorkspace() {
     {tab === 'services' && <ServicesAdmin token={token} />}
     {tab === 'barbers' && <BarbersAdmin token={token} />}
     {tab === 'schedule' && <ScheduleAdmin token={token} />}
+    {tab === 'appointments' && <StaffCalendar token={token} admin />}
+    {tab === 'clients' && <ClientsAdmin token={token} />}
+    {tab === 'reviews' && <ReviewsWorkspace token={token} admin />}
   </section>
 }

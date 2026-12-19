@@ -5,6 +5,7 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
 from app.modules.booking.models import AppointmentStatus
 from app.modules.catalog.schemas import Duration, Price
+from app.modules.reviews.models import ReviewStatus
 from app.modules.schedule.service import UtcTime
 
 RecordId = Annotated[int, Field(ge=1, le=2**63 - 1)]
@@ -53,5 +54,7 @@ class AppointmentItem(Slot):
     can_cancel: bool
     can_reschedule: bool
     can_complete: bool
+    can_review: bool = False
+    review_status: ReviewStatus | None = None
     client_name: str | None = None
     client_id: int | None = None
