@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-canvas: #161715;
+  --color-panel: #20211e;
+  --color-line: #393b35;
+  --color-ink: #f3f4eb;
+  --color-muted: #b9bcb1;
+  --color-accent: #d5eb74;
+  --color-accent-hover: #e1f695;
+}
+
+@layer base {
+  :root { color-scheme: dark; }
+  body { @apply min-w-0 bg-canvas font-sans text-ink antialiased; }
+  :focus-visible { @apply outline-2 outline-offset-4 outline-accent; }
+  input { @apply mt-1.5 block w-full border border-line bg-canvas px-3.5 py-3 text-base text-ink; }
+  input:focus { @apply border-accent; }
+  label { @apply block text-sm font-medium; }
+}
+
+@layer components {
+  .content-width { @apply mx-auto w-full max-w-6xl px-5 sm:px-10; }
+  .site-header { @apply border-b border-line; }
+  .wordmark { @apply flex items-center gap-2 text-xl font-black tracking-tight; }
+  .wordmark span { @apply size-2 -skew-x-12 bg-accent; }
+  .nav-link { @apply cursor-pointer py-2 text-sm font-semibold hover:text-accent; }
+  .auth-layout { @apply grid items-start gap-8 pt-12 pb-20 md:grid-cols-2 md:gap-14 md:pt-24; }
+  .auth-intro { @apply grid gap-4; }
+  .auth-intro h1, .home-intro h1 { @apply text-4xl leading-none font-black tracking-tight break-words sm:text-5xl lg:text-6xl; }
+  .auth-intro p { @apply max-w-sm leading-relaxed text-muted; }
+  .home-intro { @apply grid justify-items-start gap-8 pt-16 pb-20 md:pt-28; }
+  .panel { @apply min-w-0 border border-line bg-panel p-5 sm:p-8; }
+  .panel-heading { @apply mb-4 text-2xl font-bold; }
+  .profile-details { @apply grid gap-3 text-sm; }
+  .profile-details dt { @apply text-muted; }
+  .profile-details dd { @apply mt-1 break-words; }
+  .field-stack { @apply grid min-w-0 gap-4; }
+  .primary-button { @apply inline-flex min-h-12 cursor-pointer items-center justify-center bg-accent px-5 py-3 text-sm font-bold text-canvas hover:bg-accent-hover disabled:cursor-wait disabled:opacity-65; }
+  .form-footer { @apply mt-5 text-sm leading-relaxed text-muted; }
+  .muted { @apply text-muted; }
+  .text-link { @apply font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent; }
+  .notice { @apply mb-4 border-l-2 border-accent bg-accent/10 px-3 py-2 text-sm; }
+  .notice-error { @apply border-red-300 bg-red-300/10 text-red-100; }
+}
