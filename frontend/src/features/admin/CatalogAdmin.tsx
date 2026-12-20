@@ -16,6 +16,7 @@ export function ServicesAdmin({ token }: { token: string }) {
 
   return <div className="admin-split">
     <div className="panel grid content-start gap-4">
+      <h2 className="workspace-title">Каталог послуг</h2>
       <Feedback error={list.error} loading={list.loading} />
       <button className="secondary-button" type="button" onClick={() => setSelected(undefined)}>Додати послугу</button>
       {list.data?.items.map((service) => <button key={service.id} type="button" className="record-choice"
@@ -74,6 +75,7 @@ export function BarbersAdmin({ token }: { token: string }) {
 
   return <div className="admin-split">
     <div className="panel grid content-start gap-4">
+      <h2 className="workspace-title">Майстри</h2>
       <Feedback error={list.error} loading={list.loading} />
       <button className="secondary-button" type="button" onClick={() => setSelected(undefined)}>Додати майстра</button>
       {list.data?.items.map((barber) => <button key={barber.id} type="button" className="record-choice"

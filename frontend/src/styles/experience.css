@@ -87,7 +87,7 @@
     .content-width.booking-page:has(.booking-next[data-ready='true']) { padding-bottom: 6rem; }
     .booking-page .booking-main:has(.booking-next[data-ready='true']) { animation: none; }
     .booking-page .booking-next[data-ready='true'] {
-      @apply fixed inset-x-0 bottom-0 z-10 flex items-center justify-between gap-3 border-t border-line bg-panel px-5 pt-2;
+      @apply fixed inset-x-0 bottom-0 z-10 flex items-center justify-between gap-3 justify-self-stretch border-t border-line bg-panel px-5 pt-2;
       padding-bottom: max(.5rem, env(safe-area-inset-bottom));
     }
     .booking-page .booking-next[data-ready='true'] .booking-next-time { display: block; }

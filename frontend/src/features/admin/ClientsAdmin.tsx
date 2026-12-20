@@ -21,7 +21,7 @@ export function ClientsAdmin({ token }: { token: string }) {
 
   return <div className="admin-split">
     <section className="panel grid content-start gap-3">
-      <h2 className="text-2xl font-bold">Клієнти</h2>
+      <h2 className="workspace-title">Клієнти</h2>
       <label>Пошук за ім’ям або поштою<input type="search" maxLength={254} value={search} onChange={(event) => {
         setSearch(event.target.value); setPage(1); setSelected(undefined)
       }} /></label>

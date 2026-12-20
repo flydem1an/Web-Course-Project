@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { CalendarDays, Plus } from 'lucide-react'
 import { useResource } from '../../shared/api/useResource'
 import type { Page } from '../../shared/api/useResource'
 import { addDays, kyivDate } from '../../shared/format'
@@ -10,6 +11,7 @@ import { BookingFlow } from '../booking/BookingPage'
 import { statusLabels } from '../booking/types'
 import type { Appointment } from '../booking/types'
 import type { Barber } from '../catalog/types'
+import { formatWorkDay, groupByDay } from './days'
 
 export function StaffCalendar({ token, admin = false }: { token: string; admin?: boolean }) {
   const [period, setPeriod] = useState(() => ({ from: addDays(kyivDate(), -1), to: addDays(kyivDate(), 7) }))
@@ -23,12 +25,13 @@ export function StaffCalendar({ token, admin = false }: { token: string; admin?:
   if (status) params?.set('status', status)
   if (barber) params?.set('barber_id', barber)
   const list = useResource<Page<Appointment>>(params ? `/${admin ? 'admin' : 'barber'}/appointments?${params}` : null, token)
+  const days = groupByDay(list.data?.items ?? [], (item) => kyivDate(new Date(item.starts_at)))
 
   return <div className="grid gap-4">
-    <div className="flex flex-wrap items-center justify-between gap-2">
-      <h2 className="text-2xl font-bold">Календар записів</h2>
-      {admin && <button type="button" className="secondary-button" aria-expanded={create} onClick={() => setCreate(!create)}>
-        {create ? 'До календаря' : 'Записати клієнта'}
+    <div className="section-heading">
+      <h2 className="workspace-title">Календар записів</h2>
+      {admin && <button type="button" className={create ? 'secondary-button' : 'primary-button'} aria-expanded={create} onClick={() => setCreate(!create)}>
+        {create ? 'До календаря' : <><Plus className="ui-icon" aria-hidden="true" /> Записати клієнта</>}
       </button>}
     </div>
     {create ? <BookingForClient token={token} created={list.refresh} /> : <>
@@ -46,11 +49,15 @@ export function StaffCalendar({ token, admin = false }: { token: string; admin?:
         </div>
       </div>
       <Feedback error={!params ? 'Оберіть коректний період.' : list.error || barbers.error} loading={list.loading} />
-      {list.data?.items.length === 0 && <p className="muted">У цьому періоді записів немає.</p>}
-      {list.data?.items.map((item) => <AppointmentRecord key={item.id} item={item}>
-        <FinishActions item={item} token={token} admin={admin} changed={list.refresh} />
-        {admin && <AppointmentActions item={item} token={token} changed={list.refresh} />}
-      </AppointmentRecord>)}
+      {list.data?.items.length === 0 && <div className="panel empty-state"><CalendarDays className="ui-icon" aria-hidden="true" />
+        <p>У цьому періоді записів немає.</p></div>}
+      {[...days].map(([date, items]) => <section className="calendar-day" key={date} aria-label={formatWorkDay(date)}>
+        <h3><time dateTime={date}>{formatWorkDay(date)}</time></h3>
+        {items.map((item) => <AppointmentRecord key={item.id} item={item}>
+          <FinishActions item={item} token={token} admin={admin} changed={list.refresh} />
+          {admin && <AppointmentActions item={item} token={token} changed={list.refresh} />}
+        </AppointmentRecord>)}
+      </section>)}
       <Pagination data={list.data} change={setPage} />
     </>}
   </div>

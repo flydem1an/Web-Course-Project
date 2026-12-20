@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
+import { Star } from 'lucide-react'
 import { api } from '../../shared/api/client'
 import { useResource } from '../../shared/api/useResource'
 import type { Page } from '../../shared/api/useResource'
@@ -18,8 +19,8 @@ interface Review {
 function ReviewCard({ review }: { review: Review }) {
   return <div className="grid gap-2">
     <div className="flex flex-wrap items-center justify-between gap-2">
-      <strong>{review.author_name}</strong><span className="text-sm text-accent" aria-label={`Оцінка ${review.rating} з 5`}>
-        <span aria-hidden="true">{'★'.repeat(review.rating)}{'☆'.repeat(5 - review.rating)}</span>
+      <strong>{review.author_name}</strong><span className="review-rating" role="img" aria-label={`Оцінка ${review.rating} з 5`}>
+        {[1, 2, 3, 4, 5].map((star) => <Star key={star} className="ui-icon" fill={star <= review.rating ? 'currentColor' : 'none'} aria-hidden="true" />)}
       </span>
     </div>
     {review.comment && <p className="break-words whitespace-pre-wrap">{review.comment}</p>}
@@ -46,7 +47,7 @@ export function ReviewsWorkspace({ token, admin = false }: { token: string; admi
     ? `/admin/reviews?page=${page}${status ? `&status=${status}` : ''}` : `/barber/reviews?page=${page}`, token)
 
   return <div className="grid gap-4">
-    <h2 className="text-2xl font-bold">Відгуки</h2>
+    <h2 className="workspace-title">Відгуки</h2>
     {admin && <label className="max-w-64">Статус<select value={status} onChange={(event) => { setStatus(event.target.value); setPage(1) }}>
       <option value="">Усі статуси</option>
       {Object.entries(labels).map(([key, label]) => <option key={key} value={key}>{label}</option>)}

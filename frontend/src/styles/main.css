@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./landing.css";
 @import "./experience.css";
+@import "./workspace.css";
 
 @theme {
   --font-sans: 'Manrope Variable', system-ui, sans-serif;
@@ -88,8 +89,6 @@
   .record-choice[aria-pressed='true'] { @apply border-accent bg-accent-soft; }
   .interval-row { @apply grid items-end gap-2 grid-cols-2 sm:grid-cols-[1fr_1fr_auto]; }
   .interval-row button { @apply col-span-2 sm:col-span-1; }
-  .report-metrics { @apply grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6; }
-  .report-metrics .panel { @apply p-4; }
   .report-scroll { @apply max-w-full overflow-x-auto; }
   .report-table { @apply w-full border-collapse text-left text-sm; }
   .report-table th, .report-table td { @apply border-b border-line px-2.5 py-2; }
@@ -102,7 +101,9 @@
 @media print {
   body:has(.report-print) { color-scheme: light; color: #111; background: white; }
   body:has(.report-print) .site-header, body:has(.report-print) .account-heading,
-  body:has(.report-print) .workspace-nav, .report-controls { display: none; }
+  body:has(.report-print) .workspace-nav, body:has(.report-print) .workspace-sidebar,
+  body:has(.report-print) .workspace-select, .report-controls { display: none; }
+  body:has(.report-print) .workspace-layout { display: block; }
   .report-print .panel { background: white; color: #111; border-color: #bbb; padding: 0.75rem; }
   .report-print .muted { color: #333; }
   .report-print .report-scroll { overflow: visible; }
