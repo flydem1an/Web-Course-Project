@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
+import { UserRound } from 'lucide-react'
 import { Navigate } from 'react-router'
 
 import { errorMessage } from '../../shared/api/client'
@@ -18,22 +19,23 @@ export function AccountPage({ role, children }: { role: Role; children?: ReactNo
   if (!profile) return <Navigate replace to="/login" />
   if (profile.role !== role) return <Navigate replace to={rolePaths[profile.role]} />
 
-  return (
-    <><div className={`content-width auth-layout${children ? ' has-workspace' : ''}`}>
-      <div className="auth-intro">
-        <h1>{headings[role]}</h1>
-        <p>{profile.full_name}</p>
+  return <div className={`content-width account-page ${role === 'client' ? 'client-page' : 'staff-page'}`}>
+    <header className="account-heading">
+      <h1 className="display-heading">{headings[role]}</h1>
+      <div className="account-identity">
+        <span aria-hidden="true"><UserRound className="ui-icon" /></span>
+        <div><strong>{profile.full_name}</strong><p>{role === 'client' ? roleLabels[role] : profile.email}</p></div>
       </div>
-      <section className="panel" aria-labelledby="profile-heading">
+    </header>
+    {role === 'client' ? <div className="client-layout">
+      {children}
+      <section className="panel client-profile" aria-labelledby="profile-heading">
         <h2 id="profile-heading" className="panel-heading">Профіль</h2>
-        <dl className="profile-details mb-6">
-          <div><dt>Електронна пошта</dt><dd>{profile.email}</dd></div>
-          <div><dt>Роль</dt><dd>{roleLabels[profile.role]}</dd></div>
-        </dl>
-        {role === 'client' && <ProfileForm key={profile.id} profile={profile} />}
+        <dl className="profile-details"><div><dt>Електронна пошта</dt><dd>{profile.email}</dd></div></dl>
+        <ProfileForm key={profile.id} profile={profile} />
       </section>
-    </div>{children}</>
-  )
+    </div> : children}
+  </div>
 }
 
 function ProfileForm({ profile }: { profile: Profile }) {

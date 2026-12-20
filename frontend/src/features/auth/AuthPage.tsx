@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
+import { ArrowRight, Eye, EyeOff } from 'lucide-react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router'
 
 import { errorMessage } from '../../shared/api/client'
@@ -12,6 +13,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
   const location = useLocation()
   const [error, setError] = useState('')
   const [pending, setPending] = useState(false)
+  const [passwordVisible, setPasswordVisible] = useState(false)
   const isRegistration = mode === 'register'
   const registeredEmail: string | undefined = location.state?.registeredEmail
   const bookingState = location.state?.returnTo === '/booking'
@@ -52,13 +54,13 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
 
   return (
     <div className="content-width auth-layout">
-      <div className="auth-intro">
-        <h1>{isRegistration ? 'Створіть обліковий запис' : 'Вхід до кабінету'}</h1>
-        <p>{isRegistration
-          ? 'Зареєструйтеся, щоб керувати своїм профілем.'
-          : 'Увійдіть зі своєю електронною поштою та паролем.'}</p>
+      <div className="auth-visual" aria-hidden="true">
+        <img src="/images/hero.jpg" width={1536} height={1024} loading="lazy" alt="" />
       </div>
-      <section className="panel" aria-label={isRegistration ? 'Форма реєстрації' : 'Форма входу'}>
+      <section className="auth-form panel appear" aria-label={isRegistration ? 'Форма реєстрації' : 'Форма входу'}>
+        <header className="auth-intro"><h1 className="display-heading">{isRegistration ? 'Створіть обліковий запис' : 'Вхід до кабінету'}</h1>
+          {bookingState && <p className="muted">Вибрані послуга й час збережені до підтвердження.</p>}
+        </header>
         {registeredEmail && <p className="notice" role="status">Обліковий запис створено. Тепер увійдіть.</p>}
         {error && <p className="notice notice-error" role="alert">{error}</p>}
         <form onSubmit={submit} aria-busy={pending}>
@@ -82,14 +84,21 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
             )}
             <div>
               <label htmlFor="password">Пароль</label>
-              <input id="password" name="password" type="password" required maxLength={128}
-                autoComplete={isRegistration ? 'new-password' : 'current-password'}
-                minLength={isRegistration ? 12 : undefined}
-                aria-describedby={isRegistration ? 'password-hint' : undefined} />
-              {isRegistration && <p className="muted mt-1.5 text-sm" id="password-hint">Від 12 символів.</p>}
+              <div className="password-field">
+                <input id="password" name="password" type={passwordVisible ? 'text' : 'password'} required maxLength={128}
+                  autoComplete={isRegistration ? 'new-password' : 'current-password'}
+                  minLength={isRegistration ? 12 : undefined}
+                  aria-describedby={isRegistration ? 'password-hint' : undefined} />
+                <button type="button" aria-label={passwordVisible ? 'Приховати пароль' : 'Показати пароль'}
+                  onClick={() => setPasswordVisible(!passwordVisible)}>
+                  {passwordVisible ? <EyeOff className="ui-icon" aria-hidden="true" /> : <Eye className="ui-icon" aria-hidden="true" />}
+                </button>
+              </div>
+              {isRegistration && <p className="muted mt-2 text-sm" id="password-hint">Від 12 символів</p>}
             </div>
             <button className="primary-button" type="submit">
               {pending ? 'Зачекайте…' : isRegistration ? 'Зареєструватися' : 'Увійти'}
+              <ArrowRight className="ui-icon" aria-hidden="true" />
             </button>
           </fieldset>
         </form>

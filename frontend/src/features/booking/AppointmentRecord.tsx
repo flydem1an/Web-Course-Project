@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
+import { CalendarDays, Clock, Scissors } from 'lucide-react'
 import { api } from '../../shared/api/client'
 import { formatPrice, formatVisit, kyivDate } from '../../shared/format'
 import { Feedback } from '../../shared/ui/Feedback'
@@ -11,14 +12,22 @@ import type { Appointment, Slot } from './types'
 export function AppointmentRecord({ item, children }: { item: Appointment; children?: ReactNode }) {
   return <article className="panel visit-card">
     <div className="flex flex-wrap items-start justify-between gap-3">
-      <h3 className="font-bold">{item.service_name}</h3>
+      <h3>{item.service_name}</h3>
       <span className="visit-status" data-status={item.status}>{statusLabels[item.status]}</span>
     </div>
-    <p>{formatVisit(item.starts_at)} · {item.duration_minutes} хв · {formatPrice(item.price_minor)}</p>
-    <p className="muted text-sm">{item.client_name ? `Клієнт: ${item.client_name} · ` : ''}Майстер: {item.barber_name}</p>
+    <div className="visit-details">
+      <span><CalendarDays className="ui-icon" aria-hidden="true" /><time dateTime={item.starts_at}>{formatVisit(item.starts_at)}</time></span>
+      <span><Clock className="ui-icon" aria-hidden="true" />{item.duration_minutes} хв</span>
+      <strong>{formatPrice(item.price_minor)}</strong>
+    </div>
+    <div className="visit-details">
+      <span><Scissors className="ui-icon" aria-hidden="true" />{item.barber_name}</span>
+      {item.client_name && <span>Клієнт {item.client_name}</span>}
+    </div>
     {item.status === 'booked' && item.ends_at && Date.parse(item.ends_at) <= Date.now() &&
       <p className="muted text-sm">Запис очікує закриття.</p>}
-    {children}
+    {(item.can_cancel || item.can_reschedule || item.can_complete || item.can_review || item.review_status) &&
+      <div className="visit-actions">{children}</div>}
   </article>
 }
 
