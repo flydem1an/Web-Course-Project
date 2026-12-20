@@ -1,4 +1,5 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { Link, Route, Routes, useLocation } from 'react-router'
 
 import { brand } from '../config/brand'
@@ -9,8 +10,9 @@ import { AuthPage } from '../features/auth/AuthPage'
 import { rolePaths } from '../features/auth/auth-api'
 import { useAuth } from '../features/auth/session'
 import { BookingPage } from '../features/booking/BookingPage'
-import { HomePage } from '../features/catalog/HomePage'
+import { HomePage, homeSections } from '../features/catalog/HomePage'
 import { BarberWorkspace } from '../features/staff/BarberWorkspace'
+import { BrandLink } from '../shared/ui/Brand'
 
 const pageTitles: Record<string, string> = {
   '/': 'Барбершоп',
@@ -23,7 +25,6 @@ const pageTitles: Record<string, string> = {
 }
 
 export function App() {
-  const { profile, logout } = useAuth()
   const { pathname } = useLocation()
 
   useEffect(() => {
@@ -33,27 +34,9 @@ export function App() {
 
   return (
     <>
-      <header className="site-header">
-        <div className="content-width site-nav">
-          <Link className="wordmark" to="/" aria-label={`${brand.displayName} — головна`}>
-            {brand.displayName}<span aria-hidden="true" />
-          </Link>
-          {pathname === '/' && <nav className="section-nav" aria-label="Розділи головної сторінки">
-            <a href="#services">Послуги</a><a href="#barbers">Майстри</a>
-            <a href="#gallery">Галерея</a><a href="#reviews">Відгуки</a><a href="#contacts">Контакти</a>
-          </nav>}
-          <nav className="flex items-center gap-4 sm:gap-7" aria-label="Головна навігація">
-            {profile ? (
-              <>
-                <Link className="nav-link" to={rolePaths[profile.role]}>Кабінет</Link>
-                <button className="nav-link" type="button" onClick={logout}>Вийти</button>
-              </>
-            ) : <Link className="nav-link" to="/login">Увійти</Link>}
-            {pathname === '/' && <Link className="primary-button hidden sm:inline-flex" to="/booking">Записатися</Link>}
-          </nav>
-        </div>
-      </header>
-      <main>
+      <a className="skip-link" href="#main-content">До основного вмісту</a>
+      <SiteHeader key={pathname} home={pathname === '/'} />
+      <main id="main-content">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/login" element={<AuthPage key="login" mode="login" />} />
@@ -70,4 +53,38 @@ export function App() {
       </main>
     </>
   )
+}
+
+function SiteHeader({ home }: { home: boolean }) {
+  const { profile, logout } = useAuth()
+  const [expanded, setExpanded] = useState(false)
+  const closeMenu = () => setExpanded(false)
+
+  return <header className="site-header" onKeyDown={(event) => {
+    if (event.key === 'Escape' && expanded) {
+      closeMenu()
+      event.currentTarget.querySelector<HTMLButtonElement>('.mobile-menu-toggle')?.focus()
+    }
+  }}>
+    <div className="content-width site-nav">
+      <BrandLink onClick={closeMenu} />
+      {home && <nav className="section-nav" aria-label="Розділи головної">
+        {homeSections.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
+      </nav>}
+      <nav className="site-actions" aria-label="Керування акаунтом">
+        {profile ? <>
+          <Link className="nav-link" to={rolePaths[profile.role]}>Кабінет</Link>
+          <button className="nav-link" type="button" onClick={logout}>Вийти</button>
+        </> : <Link className="nav-link" to="/login">Увійти</Link>}
+        {home && <Link className="secondary-button header-booking" to="/booking">Записатися <ArrowUpRight className="ui-icon" aria-hidden="true" /></Link>}
+        {home && <button type="button" className="icon-button mobile-menu-toggle" aria-expanded={expanded}
+          aria-controls="mobile-sections" aria-label={expanded ? 'Закрити меню' : 'Відкрити меню'}
+          onClick={() => setExpanded(!expanded)}>{expanded ? <X className="ui-icon" /> : <Menu className="ui-icon" />}</button>}
+      </nav>
+    </div>
+    {home && <nav id="mobile-sections" className="mobile-sections" hidden={!expanded} aria-label="Розділи сайту">
+      {homeSections.map(([id, label]) => <a key={id} href={`#${id}`} onClick={closeMenu}>{label}</a>)}
+      <Link className="primary-button" onClick={closeMenu} to="/booking">Записатися <ArrowUpRight className="ui-icon" aria-hidden="true" /></Link>
+    </nav>}
+  </header>
 }

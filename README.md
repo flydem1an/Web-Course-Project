@@ -1,4 +1,4 @@
-# КОНТУР
+# Mental Cut
 
 Курсова робота «Веб-орієнтована система для надання послуг барбершопу» з дисципліни «Вебтехнології та розробка вебзастосувань».
 
@@ -8,7 +8,7 @@
 
 Стек — React, TypeScript, Vite і Tailwind CSS для клієнта, Python і FastAPI для серверного модульного моноліту, PostgreSQL, SQLAlchemy й Alembic для даних, JWT для автентифікації. Контроль версій — Git і GitHub.
 
-«КОНТУР» — тимчасова назва. Видиму назву й заголовки вкладок можна змінити через `displayName` у [frontend/src/config/brand.ts](frontend/src/config/brand.ts). Тут також можна вказати адресу та телефон закладу через `address` і `phone`.
+Назву Mental Cut, адресу й телефон закладу задає [конфігурація бренду](frontend/src/config/brand.ts).
 
 ## Запуск у Windows PowerShell
 

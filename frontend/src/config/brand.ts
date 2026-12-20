@@ -1,5 +1,5 @@
 export const brand = {
-  displayName: 'КОНТУР',
+  displayName: 'Mental Cut',
   address: '',
   phone: '',
 }
