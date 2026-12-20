@@ -45,14 +45,12 @@ export function Gallery() {
           move(event.key === 'ArrowLeft' ? -1 : 1)
         }
       }}>
-      <div className="gallery-dialog-body">
-        <SheetPhoto tile={selected + 3} label={gallery[selected]} />
-        <div className="gallery-dialog-controls">
-          <button type="button" className="icon-button" aria-label="Попереднє фото" onClick={() => move(-1)}><ChevronLeft className="ui-icon" /></button>
-          <p aria-live="polite">{gallery[selected]}</p>
-          <button type="button" className="icon-button" aria-label="Наступне фото" onClick={() => move(1)}><ChevronRight className="ui-icon" /></button>
-          <button type="button" className="icon-button" aria-label="Закрити фото" onClick={() => dialog.current?.close()} autoFocus><X className="ui-icon" /></button>
-        </div>
+      <SheetPhoto tile={selected + 3} label={gallery[selected]} />
+      <div className="gallery-dialog-controls">
+        <button type="button" className="icon-button" aria-label="Попереднє фото" onClick={() => move(-1)}><ChevronLeft className="ui-icon" /></button>
+        <p aria-live="polite">{gallery[selected]}</p>
+        <button type="button" className="icon-button" aria-label="Наступне фото" onClick={() => move(1)}><ChevronRight className="ui-icon" /></button>
+        <button type="button" className="icon-button" aria-label="Закрити фото" onClick={() => dialog.current?.close()} autoFocus><X className="ui-icon" /></button>
       </div>
     </dialog>
   </>

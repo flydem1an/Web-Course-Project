@@ -1,10 +1,10 @@
-import { addDays, formatTime, kyivDate } from '../../shared/format'
+import { addDays, formatTime, kyivDate, timeZone } from '../../shared/format'
 import { useResource } from '../../shared/api/useResource'
 import { Feedback } from '../../shared/ui/Feedback'
 import type { Availability, Slot } from './types'
 
-const shortDay = new Intl.DateTimeFormat('uk-UA', { weekday: 'short', day: 'numeric', month: 'numeric', timeZone: 'Europe/Kyiv' })
-const weekday = new Intl.DateTimeFormat('uk-UA', { weekday: 'short', timeZone: 'Europe/Kyiv' })
+const shortDay = new Intl.DateTimeFormat('uk-UA', { weekday: 'short', day: 'numeric', month: 'numeric', timeZone })
+const weekday = new Intl.DateTimeFormat('uk-UA', { weekday: 'short', timeZone })
 
 export function availabilityPath(barber: number, service: number, day: string, extra?: { client_id?: number; appointment_id?: number }) {
   const query = new URLSearchParams({ barber_id: `${barber}`, service_id: `${service}`, date: day })

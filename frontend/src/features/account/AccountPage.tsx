@@ -4,6 +4,7 @@ import { UserRound } from 'lucide-react'
 import { Navigate } from 'react-router'
 
 import { errorMessage } from '../../shared/api/client'
+import { Feedback } from '../../shared/ui/Feedback'
 import { roleLabels, rolePaths } from '../auth/auth-api'
 import type { Profile, Role } from '../auth/auth-api'
 import { useAuth } from '../auth/session'
@@ -19,7 +20,7 @@ export function AccountPage({ role, children }: { role: Role; children?: ReactNo
   if (!profile) return <Navigate replace to="/login" />
   if (profile.role !== role) return <Navigate replace to={rolePaths[profile.role]} />
 
-  return <div className={`content-width account-page ${role === 'client' ? 'client-page' : 'staff-page'}`}>
+  return <div className="content-width account-page">
     <header className="account-heading">
       <h1 className="display-heading">{headings[role]}</h1>
       <div className="account-identity">
@@ -66,8 +67,7 @@ function ProfileForm({ profile }: { profile: Profile }) {
 
   return (
     <form onSubmit={submit} aria-busy={pending}>
-      {error && <p className="notice notice-error" role="alert">{error}</p>}
-      {status && <p className="notice" role="status">{status}</p>}
+      <Feedback error={error} message={status} />
       <fieldset className="field-stack" disabled={pending}>
         <label>
           Ім’я та прізвище

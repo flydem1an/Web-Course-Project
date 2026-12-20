@@ -81,7 +81,6 @@
   .secondary-button[aria-pressed='true'] { @apply border-accent bg-accent-soft text-accent-hover; }
   .check-label { @apply flex items-center gap-2; }
   .field-pair { @apply grid gap-3 sm:grid-cols-2; }
-  .workspace { @apply grid gap-6 pb-16; }
   .workspace-nav { @apply flex flex-wrap gap-2; }
   .admin-split { @apply grid items-start gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.65fr)]; }
   .record-choice { @apply flex w-full min-w-0 cursor-pointer flex-col items-start gap-1 rounded-control border border-line px-3 py-3 text-left text-sm hover:bg-raised; overflow-wrap: anywhere; }

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Printer } from 'lucide-react'
 import { brand } from '../../config/brand'
 import { useResource } from '../../shared/api/useResource'
-import { addDays, formatPrice, formatVisit, kyivDate } from '../../shared/format'
+import { addDays, formatPrice, formatVisit, kyivDate, timeZone } from '../../shared/format'
 import { DateRange, rangeQuery } from '../../shared/ui/DateRange'
 import { Feedback } from '../../shared/ui/Feedback'
 import { statusLabels } from '../booking/types'
@@ -23,7 +23,7 @@ interface Report {
 
 const statuses = Object.keys(statusLabels) as AppointmentStatus[]
 const number = new Intl.NumberFormat('uk-UA', { maximumFractionDigits: 2 })
-const dayLabel = new Intl.DateTimeFormat('uk-UA', { dateStyle: 'medium', timeZone: 'Europe/Kyiv' })
+const dayLabel = new Intl.DateTimeFormat('uk-UA', { dateStyle: 'medium', timeZone })
 const formatDay = (value: string) => dayLabel.format(new Date(`${value}T12:00:00Z`))
 
 export function Reporting({ token }: { token: string }) {

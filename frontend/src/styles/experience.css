@@ -20,7 +20,6 @@
   .client-layout { @apply grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,20rem)]; }
   .client-visits, .client-profile { @apply grid min-w-0 gap-4; }
   .client-profile .panel-heading { @apply mb-0; }
-  .staff-page > .workspace { padding: 0; }
   .section-heading { @apply flex flex-wrap items-center justify-between gap-3; }
   .section-heading h2 { @apply font-display text-2xl font-medium; }
   .empty-state { @apply flex min-h-24 items-center gap-3 text-secondary; }

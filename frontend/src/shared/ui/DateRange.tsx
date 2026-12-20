@@ -1,4 +1,4 @@
-export interface DateRangeValue { from: string; to: string }
+interface DateRangeValue { from: string; to: string }
 
 export function DateRange({ value, change }: { value: DateRangeValue; change: (range: DateRangeValue) => void }) {
   return <div className="field-pair">

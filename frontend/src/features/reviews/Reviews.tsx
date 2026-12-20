@@ -13,7 +13,7 @@ type Status = 'pending' | 'published' | 'hidden'
 const labels: Record<Status, string> = { pending: 'На модерації', published: 'Опубліковано', hidden: 'Приховано' }
 interface Review {
   id: number; author_name: string; rating: number; comment: string | null; created_at: string
-  status?: Status; appointment_id?: number
+  status?: Status
 }
 
 function ReviewCard({ review }: { review: Review }) {

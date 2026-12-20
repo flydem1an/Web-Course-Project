@@ -1,5 +1,7 @@
+import { timeZone } from '../../shared/format'
+
 const formatter = new Intl.DateTimeFormat('uk-UA', {
-  weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Kyiv',
+  weekday: 'long', day: 'numeric', month: 'long', timeZone,
 })
 
 export function formatWorkDay(date: string) {
