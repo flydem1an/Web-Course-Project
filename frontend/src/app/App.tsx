@@ -10,7 +10,7 @@ import { AuthPage } from '../features/auth/AuthPage'
 import { rolePaths } from '../features/auth/auth-api'
 import { useAuth } from '../features/auth/session'
 import { BookingPage } from '../features/booking/BookingPage'
-import { HomePage, homeSections } from '../features/catalog/HomePage'
+import { HomeFooter, HomePage, SectionLinks } from '../features/catalog/HomePage'
 import { BarberWorkspace } from '../features/staff/BarberWorkspace'
 import { BrandLink } from '../shared/ui/Brand'
 
@@ -51,6 +51,7 @@ export function App() {
           </div>} />
         </Routes>
       </main>
+      {pathname === '/' && <HomeFooter />}
     </>
   )
 }
@@ -60,31 +61,31 @@ function SiteHeader({ home }: { home: boolean }) {
   const [expanded, setExpanded] = useState(false)
   const closeMenu = () => setExpanded(false)
 
-  return <header className="site-header" onKeyDown={(event) => {
-    if (event.key === 'Escape' && expanded) {
+  return <header id={home ? 'site-top' : undefined} tabIndex={home ? -1 : undefined} className={`site-header${home ? ' home-header' : ''}`} onKeyDown={(event) => {
+    const toggle = event.currentTarget.querySelector<HTMLButtonElement>('.section-toggle')
+    if (event.key === 'Escape' && expanded && toggle?.offsetWidth) {
       closeMenu()
-      event.currentTarget.querySelector<HTMLButtonElement>('.mobile-menu-toggle')?.focus()
+      toggle.focus()
     }
   }}>
     <div className="content-width site-nav">
       <BrandLink onClick={closeMenu} />
-      {home && <nav className="section-nav" aria-label="Розділи головної">
-        {homeSections.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
-      </nav>}
+      {home && <>
+        <button type="button" className="icon-button section-toggle" aria-expanded={expanded}
+          aria-controls="site-sections" aria-label={expanded ? 'Закрити меню' : 'Відкрити меню'}
+          onClick={() => setExpanded(!expanded)}>{expanded ? <X className="ui-icon" aria-hidden="true" /> : <Menu className="ui-icon" aria-hidden="true" />}</button>
+        <nav id="site-sections" className="section-nav" data-open={expanded} aria-label="Розділи головної">
+          <SectionLinks onSelect={closeMenu} />
+          <Link className="section-booking" to="/booking" onClick={closeMenu}>Записатися <ArrowUpRight className="ui-icon" aria-hidden="true" /></Link>
+        </nav>
+      </>}
       <nav className="site-actions" aria-label="Керування акаунтом">
         {profile ? <>
           <Link className="nav-link" to={rolePaths[profile.role]}>Кабінет</Link>
           <button className="nav-link" type="button" onClick={logout}>Вийти</button>
         </> : <Link className="nav-link" to="/login">Увійти</Link>}
-        {home && <Link className="secondary-button header-booking" to="/booking">Записатися <ArrowUpRight className="ui-icon" aria-hidden="true" /></Link>}
-        {home && <button type="button" className="icon-button mobile-menu-toggle" aria-expanded={expanded}
-          aria-controls="mobile-sections" aria-label={expanded ? 'Закрити меню' : 'Відкрити меню'}
-          onClick={() => setExpanded(!expanded)}>{expanded ? <X className="ui-icon" /> : <Menu className="ui-icon" />}</button>}
+        {home && <Link className="header-booking" to="/booking">Записатися <ArrowUpRight className="ui-icon" aria-hidden="true" /></Link>}
       </nav>
     </div>
-    {home && <nav id="mobile-sections" className="mobile-sections" hidden={!expanded} aria-label="Розділи сайту">
-      {homeSections.map(([id, label]) => <a key={id} href={`#${id}`} onClick={closeMenu}>{label}</a>)}
-      <Link className="primary-button" onClick={closeMenu} to="/booking">Записатися <ArrowUpRight className="ui-icon" aria-hidden="true" /></Link>
-    </nav>}
   </header>
 }

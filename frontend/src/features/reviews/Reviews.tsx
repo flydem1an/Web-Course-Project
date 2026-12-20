@@ -30,14 +30,14 @@ function ReviewCard({ review }: { review: Review }) {
 
 export function PublicReviews() {
   const result = useResource<Page<Review>>('/reviews?page_size=3')
-  return <section id="reviews" className="landing-section landing-panel"><div className="content-width">
+  return <section id="reviews" className="landing-section content-width" tabIndex={-1}>
     <h2>Відгуки</h2>
     <Feedback error={result.error} loading={result.loading} />
     {result.data?.items.length === 0 && <p className="muted">Опублікованих відгуків поки немає.</p>}
-    <div className="photo-grid">
+    <div className="public-reviews">
       {result.data?.items.map((review) => <article key={review.id} className="panel"><ReviewCard review={review} /></article>)}
     </div>
-  </div></section>
+  </section>
 }
 
 export function ReviewsWorkspace({ token, admin = false }: { token: string; admin?: boolean }) {

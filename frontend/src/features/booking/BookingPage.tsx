@@ -103,7 +103,7 @@ export function BookingFlow({ initial, clientId, onBooked }: {
         </div>}
         {draft.step === 1 && <div className="booking-barbers">
           {barbers.data?.length === 0 && <p className="muted">Майстрів для обраної послуги поки немає.</p>}
-          {barbers.data?.map((item) => <button type="button" key={item.id} className="barber-card booking-barber"
+          {barbers.data?.map((item) => <button type="button" key={item.id} className="booking-barber"
             aria-pressed={draft.barberId === item.id} onClick={() => setDraft((value) => ({ ...value, step: 2, barberId: item.id, slot: undefined }))}>
             <BarberPhoto barber={item} /><span>{item.full_name}<ChevronRight className="ui-icon" aria-hidden="true" /></span>
           </button>)}
