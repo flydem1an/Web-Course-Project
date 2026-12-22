@@ -80,9 +80,13 @@
   .team-member p { @apply mt-1 text-sm leading-relaxed text-secondary; }
   .gallery-section { @apply border-y border-line bg-panel; }
   .gallery-grid { @apply gap-y-4 md:gap-y-7; }
-  .gallery-photo { @apply relative block cursor-zoom-in overflow-hidden; }
-  .gallery-thumb { @apply block aspect-[4/3] w-full bg-canvas object-cover object-[center_43%]; filter: saturate(.78); }
+  .gallery-photo { @apply block cursor-zoom-in text-left; }
+  .gallery-figure { @apply relative block overflow-hidden; }
+  .gallery-thumb { @apply block aspect-[4/3] w-full bg-canvas object-cover object-[center_43%]; }
   .gallery-view { @apply block h-auto max-h-[calc(100dvh-8rem)] w-full bg-canvas object-contain; }
+  .gallery-thumb, .gallery-view { filter: grayscale(1); }
+  .gallery-caption { @apply block border-b border-line py-3 text-sm font-semibold text-secondary; }
+  .gallery-photo:is(:hover, :focus-visible) .gallery-caption { @apply text-ink; }
   .gallery-enlarge {
     @apply absolute right-2 bottom-2 grid size-8 place-items-center border border-line bg-canvas text-ink sm:right-3 sm:bottom-3 sm:size-10;
     transition: transform var(--interaction-time) var(--interaction-ease);

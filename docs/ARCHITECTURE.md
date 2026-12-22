@@ -34,7 +34,7 @@ Mental Cut використовує чорні й графітові повер�
 
 Бронювання має послідовність «послуга → майстер → дата й час → перевірка деталей → успішний запис». Кабінети використовують спільні кнопки, поля, повідомлення й стани вибору. Форми підтримують клавіатурну навігацію та видимий фокус, а анімації враховують `prefers-reduced-motion`. Автор проєкту надав три демонстраційні портрети та фото `barber-main.jpg` для першого екрана. [Початкові макети у Figma](https://www.figma.com/design/ibNznuWLfKAf9se7wgcmQ0/Barbershop)
 
-Галерея ілюструє приклади стрижок фотографіями з Pexels. Мініатюри мають однаковий формат, а при відкритті зображення видно цілком. [Фейд — Ali Aliev](https://www.pexels.com/photo/back-view-of-man-with-black-hair-12074386/) · [Боковий проділ і борода — iam luisao](https://www.pexels.com/photo/man-at-barber-shop-12706272/) · [Барбер за роботою — Th2city Santana](https://www.pexels.com/photo/barber-cutting-man-s-hair-1836983/) · [Ліцензія Pexels](https://www.pexels.com/license/)
+Галерея показує різні зачіски збоку й ззаду на нейтральному сірому тлі. Мініатюри мають однаковий формат і підпис, а при відкритті фотографію видно цілком. Спільна монохромна обробка поєднує кадри різних авторів. [Текстурований фейд — Langanis Studio](https://unsplash.com/photos/textured-fade-haircut-on-person-nahzpyAy-hw) · [Помпадур — Alexandre Saraiva Carniato](https://www.pexels.com/photo/back-view-of-a-man-in-black-shirt-5337944/) · [Кучері — Demeter Attila](https://www.pexels.com/photo/man-side-view-photo-60778/) · [Ліцензія Unsplash](https://unsplash.com/license) · [Ліцензія Pexels](https://www.pexels.com/license/)
 
 Для аудиту й ітерацій редизайну використано Unslop Даміра Соколовського, CC BY 4.0. [Unslop](https://github.com/heydamir/unslop)
 
