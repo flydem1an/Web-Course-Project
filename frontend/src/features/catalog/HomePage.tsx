@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { ArrowDown, ArrowUp, ArrowUpRight } from 'lucide-react'
-import { brand } from '../../config/brand'
+import { brand, studioPhoto } from '../../config/brand'
 import { useResource } from '../../shared/api/useResource'
 import { formatPrice } from '../../shared/format'
 import { Feedback } from '../../shared/ui/Feedback'
@@ -23,10 +23,11 @@ export function HomePage() {
 
   return <>
     <section className="landing-hero" aria-labelledby="landing-title">
-      <img className="hero-photo" src="/images/hero.jpg" width={1536} height={1024} fetchPriority="high" alt="Барбер машинкою підстригає клієнта" />
+      <img className="hero-photo" {...studioPhoto} fetchPriority="high" alt="Барбер оформлює бороду клієнту" />
       <div className="content-width hero-layout">
         <div className="landing-copy">
-          <h1 id="landing-title">Стрижка<br />й борода</h1>
+          <h1 id="landing-title">{brand.displayName}</h1>
+          <p>Чоловічі стрижки та оформлення бороди</p>
           <div className="hero-actions">
             <Link className="primary-button hero-booking" to="/booking">Записатися онлайн <ArrowUpRight className="ui-icon" aria-hidden="true" /></Link>
             <a className="hero-link" href="#services">Послуги й ціни <ArrowDown className="ui-icon" aria-hidden="true" /></a>
@@ -55,12 +56,15 @@ export function HomePage() {
     </section>
 
     <section id="barbers" className="landing-section content-width" tabIndex={-1}>
-      <h2>Майстри</h2>
+      <div className="team-heading">
+        <h2>Майстри</h2>
+        <p className="muted text-sm">Демонстраційні профілі</p>
+      </div>
       <Feedback error={barbers.error} loading={barbers.loading} />
       {barbers.data?.length === 0 && <p className="muted">Доступних майстрів поки немає.</p>}
       <div className="team-grid">
         {barbers.data?.map((barber) => <article className="team-member" key={barber.id}>
-          <div className="team-portrait"><BarberPhoto barber={barber} /></div>
+          <BarberPhoto barber={barber} />
           <h3>{barber.full_name}</h3>
           {barber.bio && <p>{barber.bio}</p>}
         </article>)}

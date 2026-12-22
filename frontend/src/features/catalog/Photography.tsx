@@ -1,22 +1,23 @@
 import { useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react'
+import { studioPhoto } from '../../config/brand'
 import type { Barber } from './types'
 
 const gallery = [
-  'Текстурована коротка стрижка збоку',
-  'Стрижка з плавним переходом збоку',
-  'Коротка стрижка з переходом на потилиці',
+  { label: 'Барбер за роботою', crop: 'scene' },
+  { label: 'Оформлення бороди крупним планом', crop: 'beard' },
+  { label: 'Крісло барбера', crop: 'chair' },
 ]
 
-function SheetPhoto({ tile, label }: { tile: number; label?: string }) {
-  return <div className="sheet-photo" role={label ? 'img' : undefined} aria-label={label} aria-hidden={!label}
-    style={{ backgroundPosition: `${(tile % 3) * 50}% ${tile >= 3 ? 100 : 0}%` }} />
+function GalleryFrame({ frame, describe = false }: { frame: typeof gallery[number]; describe?: boolean }) {
+  return <div className="gallery-frame" data-crop={frame.crop}>
+    <img {...studioPhoto} loading="lazy" alt={describe ? frame.label : ''} />
+  </div>
 }
 
 export function BarberPhoto({ barber }: { barber: Barber }) {
-  const portrait = barber.photo_path?.match(/^\/images\/portfolio\.png#([1-3])$/)
-  if (portrait) return <SheetPhoto tile={Number(portrait[1]) - 1} />
-  if (barber.photo_path) return <img className="aspect-square w-full object-cover" src={barber.photo_path}
+  const legacy = barber.photo_path?.startsWith('/images/portfolio.png#')
+  if (barber.photo_path && !legacy) return <img className="barber-photo" src={barber.photo_path}
     loading="lazy" alt="" />
   return <div className="barber-initial" aria-hidden="true">{barber.full_name.charAt(0)}</div>
 }
@@ -31,9 +32,9 @@ export function Gallery() {
 
   return <>
     <div className="gallery-grid">
-      {gallery.map((label, index) => <button className="gallery-photo" type="button" key={label}
-        aria-label={`Відкрити фото. ${label}`} onClick={() => { setSelected(index); dialog.current?.showModal() }}>
-        <SheetPhoto tile={index + 3} />
+      {gallery.map((frame, index) => <button className="gallery-photo" type="button" key={frame.crop}
+        aria-label={`Відкрити фото. ${frame.label}`} onClick={() => { setSelected(index); dialog.current?.showModal() }}>
+        <GalleryFrame frame={frame} />
         <span className="gallery-enlarge" aria-hidden="true"><Expand className="ui-icon" /></span>
       </button>)}
     </div>
@@ -45,10 +46,10 @@ export function Gallery() {
           move(event.key === 'ArrowLeft' ? -1 : 1)
         }
       }}>
-      <SheetPhoto tile={selected + 3} label={gallery[selected]} />
+      <GalleryFrame frame={gallery[selected]} describe />
       <div className="gallery-dialog-controls">
         <button type="button" className="icon-button" aria-label="Попереднє фото" onClick={() => move(-1)}><ChevronLeft className="ui-icon" /></button>
-        <p aria-live="polite">{gallery[selected]}</p>
+        <p aria-live="polite">{gallery[selected].label}</p>
         <button type="button" className="icon-button" aria-label="Наступне фото" onClick={() => move(1)}><ChevronRight className="ui-icon" /></button>
         <button type="button" className="icon-button" aria-label="Закрити фото" onClick={() => dialog.current?.close()} autoFocus><X className="ui-icon" /></button>
       </div>

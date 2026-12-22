@@ -3,6 +3,7 @@ import type { FormEvent } from 'react'
 import { ArrowRight, Eye, EyeOff } from 'lucide-react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router'
 
+import { studioPhoto } from '../../config/brand'
 import { errorMessage } from '../../shared/api/client'
 import { register, rolePaths } from './auth-api'
 import { useAuth } from './session'
@@ -55,7 +56,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
   return (
     <div className="content-width auth-layout">
       <div className="auth-visual" aria-hidden="true">
-        <img src="/images/hero.jpg" width={1536} height={1024} loading="lazy" alt="" />
+        <img {...studioPhoto} loading="lazy" alt="" />
       </div>
       <section className="auth-form panel appear" aria-label={isRegistration ? 'Форма реєстрації' : 'Форма входу'}>
         <header className="auth-intro"><h1 className="display-heading">{isRegistration ? 'Створіть обліковий запис' : 'Вхід до кабінету'}</h1>

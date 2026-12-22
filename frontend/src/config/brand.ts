@@ -3,3 +3,5 @@ export const brand = {
   address: '',
   phone: '',
 }
+
+export const studioPhoto = { src: '/images/hero.jpg', width: 736, height: 515 }

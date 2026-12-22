@@ -17,7 +17,7 @@ from app.modules.identity.service import find_by_email
 DEMO_USERS = (
     ("demo.client@example.com", "Олексій Приклад", Role.CLIENT),
     ("demo.admin@example.com", "Ірина Приклад", Role.ADMIN),
-    *((email, name, Role.BARBER) for email, name, _ in DEMO_BARBERS),
+    *((barber.email, barber.name, Role.BARBER) for barber in DEMO_BARBERS),
 )
 
 
