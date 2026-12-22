@@ -4,4 +4,4 @@ export const brand = {
   phone: '',
 }
 
-export const studioPhoto = { src: '/images/hero.jpg', width: 736, height: 515 }
+export const studioPhoto = { src: '/images/barber-main.jpg', width: 736, height: 515 }

@@ -56,7 +56,7 @@ export function HomePage() {
     </section>
 
     <section id="barbers" className="landing-section content-width" tabIndex={-1}>
-      <div className="team-heading">
+      <div className="landing-section-heading">
         <h2>Майстри</h2>
         <p className="muted text-sm">Демонстраційні профілі</p>
       </div>
@@ -72,7 +72,13 @@ export function HomePage() {
     </section>
 
     <section id="gallery" className="landing-section gallery-section" tabIndex={-1}>
-      <div className="content-width"><h2>Галерея</h2><Gallery /></div>
+      <div className="content-width">
+        <div className="landing-section-heading">
+          <h2>Галерея</h2>
+          <p className="muted text-sm">Приклади стрижок</p>
+        </div>
+        <Gallery />
+      </div>
     </section>
 
     <PublicReviews />

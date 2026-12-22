@@ -46,7 +46,7 @@
     .hero-layout { @apply min-h-[clamp(32rem,75svh,50rem)] items-end pb-16; }
     .landing-copy { @apply gap-6; }
     .landing-copy h1 { font-size: clamp(4.5rem, 9vw, 9rem); }
-    .hero-photo { @apply right-0 left-auto h-full w-[88%]; object-position: 58% 28%; }
+    .hero-photo { @apply right-0 left-auto h-full w-[88%]; object-position: 58% 19%; }
     .landing-hero::after { background: linear-gradient(90deg, #101012 1%, rgb(16 16 18 / .96) 18%, rgb(16 16 18 / .68) 35%, transparent 68%), linear-gradient(0deg, rgb(16 16 18 / .54), transparent 34%); }
   }
 
@@ -69,8 +69,8 @@
   .service-arrow { @apply grid size-8 place-items-center justify-self-end border border-line text-secondary md:size-10; grid-area: arrow; }
   .service-link:is(:hover, :focus-visible) .service-arrow { @apply border-accent text-accent; }
 
-  .team-heading { @apply mb-6 flex flex-wrap items-baseline gap-x-4 gap-y-2 md:mb-10; }
-  .team-heading h2 { @apply mb-0; }
+  .landing-section-heading { @apply mb-6 flex flex-wrap items-baseline gap-x-4 gap-y-2 md:mb-10; }
+  .landing-section-heading h2 { @apply mb-0; }
   .team-grid, .gallery-grid { @apply grid grid-cols-2 items-start gap-x-4 gap-y-8 md:grid-cols-3 lg:gap-x-7; }
   .team-member { @apply min-w-0; }
   .barber-photo, .barber-initial { @apply aspect-[4/5] w-full bg-raised; }
@@ -81,10 +81,8 @@
   .gallery-section { @apply border-y border-line bg-panel; }
   .gallery-grid { @apply gap-y-4 md:gap-y-7; }
   .gallery-photo { @apply relative block cursor-zoom-in overflow-hidden; }
-  .gallery-frame { @apply aspect-[4/3] w-full overflow-hidden bg-canvas; }
-  .gallery-frame img { @apply block h-full w-full object-cover; filter: saturate(.78); }
-  .gallery-frame[data-crop='beard'] img { transform: scale(2.1); transform-origin: 61% 29%; }
-  .gallery-frame[data-crop='chair'] img { transform: scale(1.55); transform-origin: 41% 88%; }
+  .gallery-thumb { @apply block aspect-[4/3] w-full bg-canvas object-cover object-[center_43%]; filter: saturate(.78); }
+  .gallery-view { @apply block h-auto max-h-[calc(100dvh-8rem)] w-full bg-canvas object-contain; }
   .gallery-enlarge {
     @apply absolute right-2 bottom-2 grid size-8 place-items-center border border-line bg-canvas text-ink sm:right-3 sm:bottom-3 sm:size-10;
     transition: transform var(--interaction-time) var(--interaction-ease);
